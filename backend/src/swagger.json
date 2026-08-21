@@ -1,0 +1,77 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API Biblioteca",
+    "version": "1.0.0",
+    "description": "API REST para gestión de biblioteca"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000"
+    }
+  ],
+  "paths": {
+    "/books": {
+      "get": {
+        "summary": "Obtiene todos los libros",
+        "responses": {
+          "200": {
+            "description": "Lista de libros obtenida con éxito"
+          }
+        }
+      },
+      "post": {
+        "summary": "Crea un nuevo libro",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string" },
+                  "author": { "type": "string" },
+                  "year": { "type": "integer" },
+                  "available": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Libro creado" }
+        }
+      }
+    },
+    "/books/{id}": {
+      "put": {
+        "summary": "Actualiza un libro por ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Libro actualizado" }
+        }
+      },
+      "delete": {
+        "summary": "Elimina un libro por ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Libro eliminado" }
+        }
+      }
+    }
+  }
+}
